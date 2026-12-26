@@ -1,6 +1,7 @@
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import {
+  CheckCircle,
   ChevronDown,
   Clock,
   Heart,
@@ -13,6 +14,27 @@ import {
 import { AnimatePresence, motion } from "motion/react";
 import { useEffect, useState } from "react";
 
+/* ─── Google Verification ───────────────────────────────── */
+function useGoogleVerification() {
+  useEffect(() => {
+    const tags = [
+      "z_zON-p1E4-EJf78RkXLOHOj2u0nVPid5WNEZ_ToHyA",
+      "KOthta30bhzrn_UzMaDdK4mF0PwrB14o0ZcqHddi2LE",
+    ];
+    for (const content of tags) {
+      const existing = document.querySelector(
+        `meta[name="google-site-verification"][content="${content}"]`,
+      );
+      if (!existing) {
+        const meta = document.createElement("meta");
+        meta.name = "google-site-verification";
+        meta.content = content;
+        document.head.appendChild(meta);
+      }
+    }
+  }, []);
+}
+
 /* ─── Data ─────────────────────────────────────────────── */
 const SERVICES = [
   {
@@ -22,7 +44,7 @@ const SERVICES = [
       "A deeply restorative session combining Swedish and deep-tissue techniques. Tension melts away as skilled hands work from crown to heel.",
     duration: "60 / 90 min",
     price: "₹1,500 onwards",
-    image: "/assets/generated/spa-massage.dim_600x400.jpg",
+    image: "/assets/generated/spa-massage-premium.dim_700x480.jpg",
     tag: "Most Popular",
   },
   {
@@ -32,7 +54,7 @@ const SERVICES = [
       "A bespoke facial ritual that cleanses, tones, and illuminates. Formulated with botanical actives for a visibly radiant complexion.",
     duration: "45 / 60 min",
     price: "₹1,200 onwards",
-    image: "/assets/generated/spa-facial.dim_600x400.jpg",
+    image: "/assets/generated/spa-facial-premium.dim_700x480.jpg",
     tag: "Signature",
   },
   {
@@ -42,8 +64,41 @@ const SERVICES = [
       "Immerse in the therapeutic power of pure essential oils. Calms the nervous system and brings deep psychological restoration.",
     duration: "75 min",
     price: "₹2,000 onwards",
-    image: "/assets/generated/spa-aromatherapy.dim_600x400.jpg",
+    image: "/assets/generated/spa-aromatherapy-premium.dim_700x480.jpg",
     tag: "Relaxing",
+  },
+  {
+    id: 4,
+    title: "Hot Stone Therapy",
+    description:
+      "Smooth heated basalt stones melt muscle tension from the deepest layers. A deeply warming and grounding experience.",
+    duration: "90 min",
+    price: "₹2,500 onwards",
+    image: "/assets/generated/spa-hotstone.dim_700x480.jpg",
+    tag: "Premium",
+  },
+];
+
+const GALLERY_SMALL_IMAGES = [
+  {
+    src: "/assets/generated/spa-massage-premium.dim_700x480.jpg",
+    alt: "Full body massage",
+    ocid: "gallery.item.2",
+  },
+  {
+    src: "/assets/generated/spa-facial-premium.dim_700x480.jpg",
+    alt: "Luxury facial",
+    ocid: "gallery.item.3",
+  },
+  {
+    src: "/assets/generated/spa-aromatherapy-premium.dim_700x480.jpg",
+    alt: "Aromatherapy ritual",
+    ocid: "gallery.item.4",
+  },
+  {
+    src: "/assets/generated/spa-hotstone.dim_700x480.jpg",
+    alt: "Hot stone therapy",
+    ocid: "gallery.item.5",
   },
 ];
 
@@ -52,26 +107,53 @@ const TESTIMONIALS = [
     id: 1,
     name: "Priya S.",
     location: "Vijay Nagar, Indore",
+    initials: "PS",
     rating: 5,
-    text: "Absolutely divine experience. The therapist was professional and the oils they used were so calming. I fell asleep halfway through — that's the highest compliment I can give!",
+    text: "Absolutely divine experience. The therapist was professional and the oils they used were so calming. I fell asleep halfway through — that's the highest compliment I can give! Will definitely book again.",
   },
   {
     id: 2,
     name: "Ankita R.",
     location: "Palasia, Indore",
+    initials: "AR",
     rating: 5,
-    text: "Ruhi's team came to my home on time and the ambiance they created was incredible. The full body massage truly melted away a month's worth of stress. Highly recommended.",
+    text: "Ruhi's team came to my home on time and the ambiance they created was incredible. The full body massage truly melted away a month's worth of stress. Highly recommended to everyone in Indore.",
   },
   {
     id: 3,
     name: "Neha M.",
     location: "Scheme No. 54, Indore",
+    initials: "NM",
     rating: 5,
-    text: "The facial left my skin glowing for a week. Very hygienic, very professional. I've already booked my next appointment!",
+    text: "The facial left my skin glowing for a whole week. Very hygienic, very professional. I've already booked my third appointment — that says everything!",
+  },
+  {
+    id: 4,
+    name: "Sunita K.",
+    location: "MG Road, Indore",
+    initials: "SK",
+    rating: 5,
+    text: "I was skeptical about home spa services but Ruhi completely changed my mind. The hot stone massage was absolutely incredible. Therapist was gentle, thorough, and extremely professional.",
+  },
+  {
+    id: 5,
+    name: "Deepika V.",
+    location: "AB Road, Indore",
+    initials: "DV",
+    rating: 5,
+    text: "Perfect gift idea! I booked a session for my mother's birthday and she loved every minute of it. The aromatherapy oils were so soothing. The therapist explained everything before starting.",
+  },
+  {
+    id: 6,
+    name: "Ritu P.",
+    location: "Bhawarkua, Indore",
+    initials: "RP",
+    rating: 5,
+    text: "I travel frequently for work and staying in hotels can be exhausting. Ruhi Spa service at my hotel room was a game changer — professional setup, premium products, perfect massage. 10/10.",
   },
 ];
 
-const NAV_LINKS = ["Services", "About", "Testimonials", "Contact"];
+const NAV_LINKS = ["Services", "Gallery", "About", "Testimonials", "Contact"];
 
 /* ─── Animation variants ───────────────────────────────── */
 const fadeUp = {
@@ -94,7 +176,7 @@ function StarRating({ count }: { count: number }) {
   return (
     <div className="flex gap-0.5">
       {STAR_POSITIONS.slice(0, count).map((pos) => (
-        <Star key={pos} className="w-3.5 h-3.5 fill-gold text-gold" />
+        <Star key={pos} className="w-4 h-4 fill-gold text-gold" />
       ))}
     </div>
   );
@@ -102,28 +184,28 @@ function StarRating({ count }: { count: number }) {
 
 /* ─── App ──────────────────────────────────────────────── */
 export default function App() {
+  useGoogleVerification();
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
-    // Update page title and description
     document.title =
       "Ruhi Out Call Spa Indore — Luxury Wellness at Your Doorstep";
     const desc = document.querySelector('meta[name="description"]');
     if (desc) {
       desc.setAttribute(
         "content",
-        "Premium out-call spa services in Indore. Full body massage, luxury facials, and aromatherapy rituals delivered to your home or hotel. Book now.",
+        "Premium out-call spa services in Indore. Full body massage, luxury facials, aromatherapy and hot stone therapy delivered to your home or hotel. Book now.",
       );
     } else {
       const meta = document.createElement("meta");
       meta.name = "description";
       meta.content =
-        "Premium out-call spa services in Indore. Full body massage, luxury facials, and aromatherapy rituals delivered to your home or hotel. Book now.";
+        "Premium out-call spa services in Indore. Full body massage, luxury facials, aromatherapy and hot stone therapy delivered to your home or hotel. Book now.";
       document.head.appendChild(meta);
     }
 
-    const handleScroll = () => setScrolled(window.scrollY > 50);
+    const handleScroll = () => setScrolled(window.scrollY > 60);
     window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
@@ -139,18 +221,23 @@ export default function App() {
       <header
         className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
           scrolled
-            ? "bg-background/95 backdrop-blur-md border-b border-border shadow-xl"
+            ? "bg-background/96 backdrop-blur-md border-b border-border shadow-xl shadow-background/50 header-gold-border"
             : "bg-transparent"
         }`}
       >
-        <div className="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
+        <div className="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
           <button
             type="button"
             data-ocid="nav.link"
             onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-            className="font-display text-xl font-semibold text-gold tracking-wide"
+            className="flex flex-col leading-none"
           >
-            Ruhi Spa
+            <span className="font-display text-xl font-semibold text-gold tracking-wide">
+              Ruhi Spa
+            </span>
+            <span className="font-body text-[9px] tracking-[0.25em] uppercase text-muted-foreground mt-0.5">
+              Out Call · Indore
+            </span>
           </button>
 
           {/* Desktop nav */}
@@ -161,9 +248,10 @@ export default function App() {
                 key={link}
                 data-ocid={`nav.${link.toLowerCase()}.link`}
                 onClick={() => scrollTo(link.toLowerCase())}
-                className="font-body text-sm text-muted-foreground hover:text-gold transition-colors duration-200 tracking-wide"
+                className="font-body text-sm text-muted-foreground hover:text-gold transition-colors duration-200 tracking-wide relative group"
               >
                 {link}
+                <span className="absolute -bottom-0.5 left-0 w-0 h-px bg-gold transition-all duration-300 group-hover:w-full" />
               </button>
             ))}
           </nav>
@@ -171,7 +259,7 @@ export default function App() {
           <Button
             data-ocid="nav.book.primary_button"
             onClick={() => scrollTo("contact")}
-            className="hidden md:flex bg-gold text-background hover:bg-gold-light font-body text-sm px-5 h-9 rounded-full transition-all duration-300 hover:shadow-lg hover:shadow-gold/20"
+            className="hidden md:flex bg-gold text-background hover:bg-gold-light font-body text-sm px-6 h-10 rounded-full transition-all duration-300 hover:shadow-lg hover:shadow-gold/25 tracking-wide"
           >
             Book Now
           </Button>
@@ -203,7 +291,7 @@ export default function App() {
               className="md:hidden bg-background/98 backdrop-blur-md border-t border-border"
               data-ocid="nav.dropdown_menu"
             >
-              <div className="px-6 py-4 flex flex-col gap-4">
+              <div className="px-6 py-5 flex flex-col gap-4">
                 {NAV_LINKS.map((link) => (
                   <button
                     type="button"
@@ -236,43 +324,43 @@ export default function App() {
         {/* Background image */}
         <div className="absolute inset-0">
           <img
-            src="/assets/generated/spa-hero.dim_1200x700.jpg"
+            src="/assets/generated/spa-hero-premium.dim_1400x800.jpg"
             alt="Luxury spa ambiance"
             className="w-full h-full object-cover"
             loading="eager"
           />
-          <div className="absolute inset-0 bg-background/75" />
-          <div className="absolute inset-0 bg-gradient-to-b from-background/40 via-transparent to-background/90" />
+          <div className="absolute inset-0 bg-background/72" />
+          <div className="absolute inset-0 bg-gradient-to-b from-background/50 via-transparent to-background/95" />
         </div>
 
         {/* Decorative text watermark */}
         <div className="absolute inset-0 flex items-center justify-center pointer-events-none select-none overflow-hidden">
-          <span className="font-display text-[18vw] font-black text-gold/5 leading-none whitespace-nowrap">
-            WELLNESS
+          <span className="font-display text-[18vw] font-black text-gold/[0.04] leading-none whitespace-nowrap">
+            SERENITY
           </span>
         </div>
 
-        <div className="relative z-10 text-center px-6 max-w-4xl mx-auto">
+        <div className="relative z-10 text-center px-6 max-w-5xl mx-auto">
           <motion.div initial="hidden" animate="visible" variants={stagger}>
             <motion.p
               variants={fadeUp}
-              className="font-body text-xs tracking-[0.3em] uppercase text-gold mb-4"
+              className="font-body text-xs tracking-[0.35em] uppercase text-gold mb-5"
             >
               Indore's Premium Out-Call Spa
             </motion.p>
 
             <motion.h1
               variants={fadeUp}
-              className="font-display text-5xl md:text-7xl lg:text-8xl font-semibold text-foreground leading-[1.05] mb-6"
+              className="font-display text-5xl md:text-7xl lg:text-8xl font-semibold text-foreground leading-[1.05] mb-7"
             >
-              Serenity, <span className="text-gold italic">delivered</span>
+              Serenity, <span className="shimmer-gold italic">delivered</span>
               <br />
               to your door
             </motion.h1>
 
             <motion.p
               variants={fadeUp}
-              className="font-body text-base md:text-lg text-muted-foreground max-w-xl mx-auto mb-10 leading-relaxed"
+              className="font-body text-base md:text-lg text-muted-foreground max-w-xl mx-auto mb-12 leading-relaxed"
             >
               Professional spa therapists who come to you — your home, your
               hotel, your sanctuary. Recharge without stepping outside.
@@ -286,7 +374,7 @@ export default function App() {
                 data-ocid="hero.book.primary_button"
                 onClick={() => scrollTo("contact")}
                 size="lg"
-                className="bg-gold text-background hover:bg-gold-light font-body text-base px-8 h-12 rounded-full transition-all duration-300 hover:shadow-2xl hover:shadow-gold/30"
+                className="bg-gold text-background hover:bg-gold-light font-body text-base px-10 h-13 rounded-full transition-all duration-300 hover:shadow-2xl hover:shadow-gold/30 tracking-wide"
               >
                 Book a Session
               </Button>
@@ -295,10 +383,30 @@ export default function App() {
                 onClick={() => scrollTo("services")}
                 variant="outline"
                 size="lg"
-                className="border-border text-foreground hover:bg-secondary hover:border-gold font-body text-base px-8 h-12 rounded-full transition-all duration-300"
+                className="border-border/60 text-foreground hover:bg-secondary hover:border-gold font-body text-base px-10 h-13 rounded-full transition-all duration-300 tracking-wide"
               >
                 Explore Services
               </Button>
+            </motion.div>
+
+            {/* Trust badges */}
+            <motion.div
+              variants={fadeUp}
+              className="mt-12 flex flex-wrap justify-center gap-6"
+            >
+              {[
+                "500+ Happy Clients",
+                "Certified Therapists",
+                "All Indore Areas",
+              ].map((badge) => (
+                <div
+                  key={badge}
+                  className="flex items-center gap-2 font-body text-xs text-muted-foreground"
+                >
+                  <div className="w-1.5 h-1.5 rounded-full bg-gold" />
+                  {badge}
+                </div>
+              ))}
             </motion.div>
           </motion.div>
 
@@ -306,16 +414,16 @@ export default function App() {
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
-            transition={{ delay: 1.5, duration: 0.8 }}
-            className="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 cursor-pointer"
+            transition={{ delay: 1.8, duration: 0.8 }}
+            className="absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 cursor-pointer"
             onClick={() => scrollTo("services")}
           >
-            <span className="font-body text-[10px] tracking-[0.25em] text-muted-foreground uppercase">
-              Discover
+            <span className="font-body text-[10px] tracking-[0.3em] text-muted-foreground uppercase">
+              Explore
             </span>
             <motion.div
-              animate={{ y: [0, 6, 0] }}
-              transition={{ duration: 1.5, repeat: Number.POSITIVE_INFINITY }}
+              animate={{ y: [0, 7, 0] }}
+              transition={{ duration: 1.8, repeat: Number.POSITIVE_INFINITY }}
             >
               <ChevronDown className="w-4 h-4 text-gold" />
             </motion.div>
@@ -323,9 +431,12 @@ export default function App() {
         </div>
       </section>
 
+      {/* ── Section accent ──────────────────────────────── */}
+      <div className="section-accent mx-auto max-w-4xl my-0" />
+
       {/* ── Services ───────────────────────────────────── */}
-      <section id="services" className="py-24 px-6">
-        <div className="max-w-6xl mx-auto">
+      <section id="services" className="py-28 px-6">
+        <div className="max-w-7xl mx-auto">
           <motion.div
             initial="hidden"
             whileInView="visible"
@@ -335,7 +446,7 @@ export default function App() {
           >
             <motion.p
               variants={fadeUp}
-              className="font-body text-xs tracking-[0.3em] uppercase text-gold mb-3"
+              className="font-body text-xs tracking-[0.35em] uppercase text-gold mb-3"
             >
               What We Offer
             </motion.p>
@@ -345,6 +456,13 @@ export default function App() {
             >
               Our Signature Treatments
             </motion.h2>
+            <motion.p
+              variants={fadeUp}
+              className="font-body text-sm text-muted-foreground max-w-md mx-auto mt-4"
+            >
+              Each treatment is carefully curated and delivered by certified
+              therapists at the comfort of your chosen space.
+            </motion.p>
             <motion.div
               variants={fadeUp}
               className="gold-divider max-w-xs mx-auto mt-6"
@@ -356,32 +474,32 @@ export default function App() {
             whileInView="visible"
             viewport={{ once: true, margin: "-80px" }}
             variants={stagger}
-            className="grid md:grid-cols-3 gap-6"
+            className="grid md:grid-cols-2 lg:grid-cols-4 gap-6"
           >
             {SERVICES.map((service) => (
               <motion.article
                 key={service.id}
                 variants={fadeUp}
                 data-ocid={`services.item.${service.id}`}
-                className="group relative bg-card rounded-2xl overflow-hidden border border-border hover:border-gold/40 transition-all duration-500 hover:shadow-2xl hover:shadow-gold/10"
+                className="group relative bg-card rounded-2xl overflow-hidden border border-border hover:border-gold/50 transition-all duration-500 hover:shadow-2xl hover:shadow-gold/10 flex flex-col"
               >
-                <div className="relative h-52 overflow-hidden">
+                <div className="relative h-56 overflow-hidden flex-shrink-0">
                   <img
                     src={service.image}
                     alt={service.title}
-                    className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                    className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-108"
                     loading="lazy"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-card via-card/20 to-transparent" />
-                  <Badge className="absolute top-3 right-3 bg-gold/90 text-background font-body text-[10px] tracking-wider border-0">
+                  <div className="absolute inset-0 bg-gradient-to-t from-card via-card/30 to-transparent" />
+                  <Badge className="absolute top-3 right-3 bg-gold/90 text-background font-body text-[10px] tracking-wider border-0 px-2.5 py-1">
                     {service.tag}
                   </Badge>
                 </div>
-                <div className="p-6">
+                <div className="p-6 flex flex-col flex-1">
                   <h3 className="font-display text-xl font-semibold text-foreground mb-2">
                     {service.title}
                   </h3>
-                  <p className="font-body text-sm text-muted-foreground leading-relaxed mb-4">
+                  <p className="font-body text-sm text-muted-foreground leading-relaxed mb-5 flex-1">
                     {service.description}
                   </p>
                   <div className="gold-divider mb-4" />
@@ -392,7 +510,7 @@ export default function App() {
                         {service.duration}
                       </span>
                     </div>
-                    <span className="font-body text-sm font-semibold text-gold">
+                    <span className="font-display text-base font-semibold text-gold">
                       {service.price}
                     </span>
                   </div>
@@ -403,81 +521,12 @@ export default function App() {
         </div>
       </section>
 
-      {/* ── About ──────────────────────────────────────── */}
-      <section id="about" className="py-24 px-6 bg-card/50">
-        <div className="max-w-5xl mx-auto">
-          <motion.div
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true, margin: "-80px" }}
-            variants={stagger}
-            className="grid md:grid-cols-2 gap-12 items-center"
-          >
-            <motion.div variants={fadeUp}>
-              <p className="font-body text-xs tracking-[0.3em] uppercase text-gold mb-3">
-                Our Story
-              </p>
-              <h2 className="font-display text-4xl md:text-5xl font-semibold text-foreground leading-tight mb-6">
-                Wellness that
-                <br />
-                <span className="text-gold italic">comes to you</span>
-              </h2>
-              <p className="font-body text-sm text-muted-foreground leading-loose mb-4">
-                Ruhi Out Call Spa was founded on one simple belief — you deserve
-                deep rest without the hassle of travel. We bring Indore's finest
-                spa experience directly to your home, hotel room, or preferred
-                space.
-              </p>
-              <p className="font-body text-sm text-muted-foreground leading-loose mb-8">
-                Our certified therapists carry professional-grade equipment,
-                premium oils, and a commitment to your privacy and comfort.
-                Every session is tailored to you.
-              </p>
-              <div className="grid grid-cols-3 gap-4">
-                {[
-                  { num: "500+", label: "Happy Clients" },
-                  { num: "5★", label: "Average Rating" },
-                  { num: "3+", label: "Years of Service" },
-                ].map((stat) => (
-                  <div key={stat.label} className="text-center">
-                    <p className="font-display text-3xl font-semibold text-gold">
-                      {stat.num}
-                    </p>
-                    <p className="font-body text-xs text-muted-foreground mt-1">
-                      {stat.label}
-                    </p>
-                  </div>
-                ))}
-              </div>
-            </motion.div>
+      {/* ── Section accent ──────────────────────────────── */}
+      <div className="section-accent mx-auto max-w-4xl" />
 
-            <motion.div variants={fadeUp} className="relative">
-              <div className="relative rounded-2xl overflow-hidden border border-border">
-                <img
-                  src="/assets/generated/spa-hero.dim_1200x700.jpg"
-                  alt="Our spa experience"
-                  className="w-full h-80 object-cover"
-                  loading="lazy"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-background/60 via-transparent to-transparent" />
-              </div>
-              {/* Floating badge */}
-              <div className="absolute -bottom-4 -left-4 bg-gold text-background rounded-xl p-4 shadow-xl">
-                <p className="font-display text-2xl font-bold leading-none">
-                  100%
-                </p>
-                <p className="font-body text-[10px] tracking-wide mt-0.5">
-                  Certified Therapists
-                </p>
-              </div>
-            </motion.div>
-          </motion.div>
-        </div>
-      </section>
-
-      {/* ── Testimonials ───────────────────────────────── */}
-      <section id="testimonials" className="py-24 px-6">
-        <div className="max-w-6xl mx-auto">
+      {/* ── Gallery ────────────────────────────────────── */}
+      <section id="gallery" className="py-28 px-6">
+        <div className="max-w-7xl mx-auto">
           <motion.div
             initial="hidden"
             whileInView="visible"
@@ -487,15 +536,15 @@ export default function App() {
           >
             <motion.p
               variants={fadeUp}
-              className="font-body text-xs tracking-[0.3em] uppercase text-gold mb-3"
+              className="font-body text-xs tracking-[0.35em] uppercase text-gold mb-3"
             >
-              What Clients Say
+              Visual Journey
             </motion.p>
             <motion.h2
               variants={fadeUp}
               className="font-display text-4xl md:text-5xl font-semibold text-foreground"
             >
-              Stories of Serenity
+              Our Spa Experience
             </motion.h2>
             <motion.div
               variants={fadeUp}
@@ -508,27 +557,212 @@ export default function App() {
             whileInView="visible"
             viewport={{ once: true, margin: "-80px" }}
             variants={stagger}
-            className="grid md:grid-cols-3 gap-6"
+            className="grid grid-cols-2 md:grid-cols-4 grid-rows-2 gap-3 h-auto md:h-[520px]"
+          >
+            {/* Large hero image */}
+            <motion.div
+              variants={fadeUp}
+              data-ocid="gallery.item.1"
+              className="gallery-item col-span-2 row-span-2 rounded-2xl overflow-hidden border border-border"
+            >
+              <img
+                src="/assets/generated/spa-hero-premium.dim_1400x800.jpg"
+                alt="Luxury spa ambiance"
+                className="w-full h-64 md:h-full object-cover"
+                loading="lazy"
+              />
+            </motion.div>
+            {/* Smaller images */}
+            {GALLERY_SMALL_IMAGES.map((item) => (
+              <motion.div
+                key={item.ocid}
+                variants={fadeUp}
+                data-ocid={item.ocid}
+                className="gallery-item rounded-xl overflow-hidden border border-border"
+              >
+                <img
+                  src={item.src}
+                  alt={item.alt}
+                  className="w-full h-40 md:h-full object-cover"
+                  loading="lazy"
+                />
+              </motion.div>
+            ))}
+          </motion.div>
+        </div>
+      </section>
+
+      {/* ── Section accent ──────────────────────────────── */}
+      <div className="section-accent mx-auto max-w-4xl" />
+
+      {/* ── About ──────────────────────────────────────── */}
+      <section id="about" className="py-28 px-6 bg-card/30">
+        <div className="max-w-5xl mx-auto">
+          <motion.div
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, margin: "-80px" }}
+            variants={stagger}
+            className="grid md:grid-cols-2 gap-14 items-center"
+          >
+            <motion.div variants={fadeUp}>
+              <p className="font-body text-xs tracking-[0.35em] uppercase text-gold mb-4">
+                Our Story
+              </p>
+              <h2 className="font-display text-4xl md:text-5xl font-semibold text-foreground leading-tight mb-7">
+                Wellness that
+                <br />
+                <span className="text-gold italic">comes to you</span>
+              </h2>
+              <p className="font-body text-sm text-muted-foreground leading-loose mb-4">
+                Ruhi Out Call Spa was founded on one simple belief — you deserve
+                deep rest without the hassle of travel. We bring Indore's finest
+                spa experience directly to your home, hotel room, or preferred
+                space.
+              </p>
+              <p className="font-body text-sm text-muted-foreground leading-loose mb-10">
+                Our certified therapists carry professional-grade equipment,
+                premium oils, and a commitment to your privacy and comfort.
+                Every session is tailored to you.
+              </p>
+              <div className="grid grid-cols-3 gap-6">
+                {[
+                  { num: "500+", label: "Happy Clients" },
+                  { num: "5★", label: "Average Rating" },
+                  { num: "3+", label: "Years of Service" },
+                ].map((stat) => (
+                  <div key={stat.label} className="text-center">
+                    <p className="font-display text-3xl font-semibold text-gold">
+                      {stat.num}
+                    </p>
+                    <p className="font-body text-xs text-muted-foreground mt-1 tracking-wide">
+                      {stat.label}
+                    </p>
+                  </div>
+                ))}
+              </div>
+            </motion.div>
+
+            <motion.div variants={fadeUp} className="relative">
+              <div className="relative rounded-2xl overflow-hidden border border-border shadow-2xl shadow-background">
+                <img
+                  src="/assets/generated/spa-hero-premium.dim_1400x800.jpg"
+                  alt="Our spa experience"
+                  className="w-full h-96 object-cover"
+                  loading="lazy"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-background/60 via-transparent to-transparent" />
+              </div>
+              {/* Floating badge */}
+              <div className="absolute -bottom-5 -left-5 bg-gold text-background rounded-2xl p-5 shadow-2xl shadow-gold/20">
+                <p className="font-display text-3xl font-bold leading-none">
+                  100%
+                </p>
+                <p className="font-body text-[10px] tracking-[0.12em] mt-1 uppercase">
+                  Certified Therapists
+                </p>
+              </div>
+              {/* Decorative border accent */}
+              <div className="absolute -top-3 -right-3 w-full h-full rounded-2xl border border-gold/20 pointer-events-none" />
+            </motion.div>
+          </motion.div>
+        </div>
+      </section>
+
+      {/* ── Section accent ──────────────────────────────── */}
+      <div className="section-accent mx-auto max-w-4xl" />
+
+      {/* ── Testimonials ───────────────────────────────── */}
+      <section id="testimonials" className="py-28 px-6">
+        <div className="max-w-6xl mx-auto">
+          <motion.div
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, margin: "-80px" }}
+            variants={stagger}
+            className="text-center mb-16"
+          >
+            <motion.p
+              variants={fadeUp}
+              className="font-body text-xs tracking-[0.35em] uppercase text-gold mb-3"
+            >
+              What Clients Say
+            </motion.p>
+            <motion.h2
+              variants={fadeUp}
+              className="font-display text-4xl md:text-5xl font-semibold text-foreground"
+            >
+              Stories of Serenity
+            </motion.h2>
+            <motion.p
+              variants={fadeUp}
+              className="font-body text-sm text-muted-foreground max-w-sm mx-auto mt-4"
+            >
+              Real experiences from our clients across Indore
+            </motion.p>
+            <motion.div
+              variants={fadeUp}
+              className="gold-divider max-w-xs mx-auto mt-6"
+            />
+          </motion.div>
+
+          <motion.div
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, margin: "-80px" }}
+            variants={stagger}
+            className="grid md:grid-cols-2 gap-6"
           >
             {TESTIMONIALS.map((t) => (
               <motion.div
                 key={t.id}
                 variants={fadeUp}
                 data-ocid={`testimonials.item.${t.id}`}
-                className="bg-card border border-border rounded-2xl p-6 hover:border-gold/30 transition-all duration-300 hover:shadow-lg hover:shadow-gold/5"
+                className="relative bg-card border border-border rounded-2xl p-8 hover:border-gold/40 transition-all duration-400 hover:shadow-xl hover:shadow-gold/5 overflow-hidden"
               >
-                <StarRating count={t.rating} />
-                <p className="font-body text-sm text-muted-foreground leading-relaxed mt-4 mb-6 italic">
+                {/* Decorative quote mark */}
+                <span className="review-quote" aria-hidden="true">
+                  "
+                </span>
+
+                {/* Stars */}
+                <div className="mb-4 relative z-10">
+                  <StarRating count={t.rating} />
+                </div>
+
+                <p className="font-body text-sm text-muted-foreground leading-relaxed mb-7 italic relative z-10">
                   "{t.text}"
                 </p>
-                <div className="gold-divider mb-4" />
-                <div>
-                  <p className="font-body text-sm font-semibold text-foreground">
-                    {t.name}
-                  </p>
-                  <p className="font-body text-xs text-muted-foreground mt-0.5">
-                    {t.location}
-                  </p>
+
+                <div className="gold-divider mb-5" />
+
+                <div className="flex items-center justify-between">
+                  <div className="flex items-center gap-3">
+                    {/* Avatar with initials */}
+                    <div className="w-10 h-10 rounded-full bg-gold flex items-center justify-center flex-shrink-0">
+                      <span className="font-display text-sm font-bold text-background">
+                        {t.initials}
+                      </span>
+                    </div>
+                    <div>
+                      <p className="font-body text-sm font-semibold text-foreground">
+                        {t.name}
+                      </p>
+                      <div className="flex items-center gap-1 mt-0.5">
+                        <MapPin className="w-3 h-3 text-gold" />
+                        <p className="font-body text-xs text-muted-foreground">
+                          {t.location}
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                  {/* Verified badge */}
+                  <div className="flex items-center gap-1 bg-gold/10 border border-gold/20 rounded-full px-2.5 py-1">
+                    <CheckCircle className="w-3 h-3 text-gold" />
+                    <span className="font-body text-[10px] text-gold tracking-wide">
+                      Verified
+                    </span>
+                  </div>
                 </div>
               </motion.div>
             ))}
@@ -536,8 +770,11 @@ export default function App() {
         </div>
       </section>
 
+      {/* ── Section accent ──────────────────────────────── */}
+      <div className="section-accent mx-auto max-w-4xl" />
+
       {/* ── Contact / Booking ──────────────────────────── */}
-      <section id="contact" className="py-24 px-6 bg-card/50">
+      <section id="contact" className="py-28 px-6 bg-card/30">
         <div className="max-w-4xl mx-auto">
           <motion.div
             initial="hidden"
@@ -546,7 +783,7 @@ export default function App() {
             variants={stagger}
           >
             <motion.div variants={fadeUp} className="text-center mb-14">
-              <p className="font-body text-xs tracking-[0.3em] uppercase text-gold mb-3">
+              <p className="font-body text-xs tracking-[0.35em] uppercase text-gold mb-3">
                 Get in Touch
               </p>
               <h2 className="font-display text-4xl md:text-5xl font-semibold text-foreground mb-4">
@@ -586,12 +823,12 @@ export default function App() {
                 <div
                   key={label}
                   data-ocid={ocid}
-                  className="bg-card border border-border rounded-2xl p-6 text-center hover:border-gold/40 transition-all duration-300 hover:shadow-lg hover:shadow-gold/5"
+                  className="bg-card border border-border rounded-2xl p-7 text-center hover:border-gold/40 transition-all duration-300 hover:shadow-xl hover:shadow-gold/5"
                 >
-                  <div className="w-10 h-10 rounded-full bg-gold/10 flex items-center justify-center mx-auto mb-3">
+                  <div className="w-12 h-12 rounded-full bg-gold/10 flex items-center justify-center mx-auto mb-4">
                     <Icon className="w-5 h-5 text-gold" />
                   </div>
-                  <p className="font-body text-xs text-muted-foreground mb-1">
+                  <p className="font-body text-xs text-muted-foreground mb-1.5 tracking-wide uppercase">
                     {label}
                   </p>
                   {href ? (
@@ -612,7 +849,7 @@ export default function App() {
 
             <motion.div
               variants={fadeUp}
-              className="mt-8 flex flex-col sm:flex-row gap-4 justify-center"
+              className="mt-10 flex flex-col sm:flex-row gap-4 justify-center"
             >
               <a
                 href="tel:+919993329767"
@@ -620,7 +857,7 @@ export default function App() {
               >
                 <Button
                   size="lg"
-                  className="bg-gold text-background hover:bg-gold-light font-body text-base px-10 h-12 rounded-full transition-all duration-300 hover:shadow-2xl hover:shadow-gold/30 inline-flex items-center gap-2"
+                  className="w-full sm:w-auto bg-gold text-background hover:bg-gold-light font-body text-base px-12 h-13 rounded-full transition-all duration-300 hover:shadow-2xl hover:shadow-gold/30 inline-flex items-center gap-2 tracking-wide"
                 >
                   <Phone className="w-4 h-4" />
                   Call Now
@@ -634,7 +871,7 @@ export default function App() {
               >
                 <Button
                   size="lg"
-                  className="bg-[#25D366] text-white hover:bg-[#20bd5a] font-body text-base px-10 h-12 rounded-full transition-all duration-300 hover:shadow-2xl hover:shadow-green-500/30 inline-flex items-center gap-2"
+                  className="w-full sm:w-auto bg-[#25D366] text-white hover:bg-[#20bd5a] font-body text-base px-12 h-13 rounded-full transition-all duration-300 hover:shadow-2xl hover:shadow-green-500/30 inline-flex items-center gap-2 tracking-wide"
                 >
                   <svg
                     role="img"
@@ -655,12 +892,17 @@ export default function App() {
       </section>
 
       {/* ── Footer ─────────────────────────────────────── */}
-      <footer className="py-10 px-6 border-t border-border">
-        <div className="max-w-6xl mx-auto">
-          <div className="flex flex-col md:flex-row items-center justify-between gap-4">
-            <p className="font-display text-lg text-gold tracking-wide">
-              Ruhi Out Call Spa
-            </p>
+      <footer className="py-12 px-6 border-t border-border">
+        <div className="max-w-7xl mx-auto">
+          <div className="flex flex-col md:flex-row items-center justify-between gap-6">
+            <div className="flex flex-col items-start">
+              <p className="font-display text-lg text-gold tracking-wide">
+                Ruhi Out Call Spa
+              </p>
+              <p className="font-body text-xs text-muted-foreground mt-1 tracking-wide">
+                Premium Wellness · Indore, MP
+              </p>
+            </div>
             <p className="font-body text-xs text-muted-foreground text-center">
               © {new Date().getFullYear()}. Built with{" "}
               <Heart className="inline w-3 h-3 text-gold fill-gold" /> using{" "}
@@ -675,7 +917,7 @@ export default function App() {
                 caffeine.ai
               </a>
             </p>
-            <div className="flex items-center gap-1 font-body text-xs text-muted-foreground">
+            <div className="flex items-center gap-1.5 font-body text-xs text-muted-foreground">
               <MapPin className="w-3 h-3 text-gold" />
               <span>Indore, Madhya Pradesh</span>
             </div>

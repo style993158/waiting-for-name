@@ -117,6 +117,10 @@
     border-color: oklch(var(--gold));
   }
 
+  .fill-gold {
+    fill: oklch(var(--gold));
+  }
+
   .noise-bg {
     background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
     background-repeat: repeat;
@@ -126,5 +130,90 @@
   .gold-divider {
     height: 1px;
     background: linear-gradient(90deg, transparent, oklch(0.78 0.14 78), transparent);
+  }
+
+  /* Shimmer animation for gold hero text */
+  .shimmer-gold {
+    background: linear-gradient(
+      90deg,
+      oklch(0.78 0.14 78) 0%,
+      oklch(0.92 0.12 88) 40%,
+      oklch(0.78 0.14 78) 60%,
+      oklch(0.88 0.1 78) 100%
+    );
+    background-size: 200% auto;
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: shimmer-gold-anim 3.5s linear infinite;
+  }
+
+  @keyframes shimmer-gold-anim {
+    0% { background-position: 0% center; }
+    100% { background-position: 200% center; }
+  }
+
+  /* Decorative quote mark */
+  .review-quote {
+    font-family: "Fraunces", serif;
+    font-size: 5rem;
+    line-height: 1;
+    color: oklch(0.78 0.14 78 / 0.15);
+    font-weight: 900;
+    user-select: none;
+    pointer-events: none;
+    position: absolute;
+    top: -0.25rem;
+    left: 1.25rem;
+  }
+
+  /* Gallery item hover overlay */
+  .gallery-item {
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+  }
+
+  .gallery-item::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      to bottom,
+      transparent 40%,
+      oklch(0.1 0.02 310 / 0.7) 100%
+    );
+    opacity: 0;
+    transition: opacity 0.4s ease;
+  }
+
+  .gallery-item:hover::after {
+    opacity: 1;
+  }
+
+  .gallery-item img {
+    transition: transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  }
+
+  .gallery-item:hover img {
+    transform: scale(1.07);
+  }
+
+  /* Section accent line */
+  .section-accent {
+    height: 1px;
+    background: linear-gradient(
+      90deg,
+      transparent 0%,
+      oklch(0.78 0.14 78 / 0.3) 30%,
+      oklch(0.78 0.14 78 / 0.5) 50%,
+      oklch(0.78 0.14 78 / 0.3) 70%,
+      transparent 100%
+    );
+  }
+
+  /* Gold top border for scrolled header */
+  .header-gold-border {
+    border-top: 2px solid oklch(0.78 0.14 78);
   }
 }

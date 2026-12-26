@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://ruhi-out-call-spa-indore-f4e.caffeine.xyz/sitemap.xml
